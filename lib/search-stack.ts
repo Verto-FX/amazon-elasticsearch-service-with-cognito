@@ -1,12 +1,13 @@
 // Copyright 2020 Amazon.com, Inc. or its affiliates. All Rights Reserved.
 // SPDX-License-Identifier: MIT-0
 
-import { Fn, Stack, Construct, StackProps, CfnParameter, CfnOutput, CfnJson, CustomResource, Duration } from '@aws-cdk/core';
-import { AwsCustomResource, AwsCustomResourcePolicy, PhysicalResourceId, Provider } from '@aws-cdk/custom-resources'
-import { CfnDomain } from '@aws-cdk/aws-elasticsearch';
-import { CfnUserPoolDomain, CfnIdentityPool, CfnIdentityPoolRoleAttachment, CfnUserPool, CfnUserPoolGroup } from '@aws-cdk/aws-cognito';
-import { Effect, Role, ManagedPolicy, ServicePrincipal, FederatedPrincipal, PolicyStatement } from '@aws-cdk/aws-iam';
-import * as lambda from '@aws-cdk/aws-lambda';
+import { Fn, Stack, StackProps, CfnParameter, CfnOutput, CfnJson, CustomResource, Duration } from 'aws-cdk-lib';
+import { AwsCustomResource, AwsCustomResourcePolicy, PhysicalResourceId, Provider } from 'aws-cdk-lib/custom-resources';
+import { CfnDomain } from 'aws-cdk-lib/aws-elasticsearch';
+import { CfnUserPoolDomain, CfnIdentityPool, CfnIdentityPoolRoleAttachment, CfnUserPool, CfnUserPoolGroup } from 'aws-cdk-lib/aws-cognito';
+import { Effect, Role, ManagedPolicy, ServicePrincipal, FederatedPrincipal, PolicyStatement } from 'aws-cdk-lib/aws-iam';
+import * as lambda from 'aws-cdk-lib/aws-lambda';
+import { Construct } from 'constructs';
 
 import path = require('path');
 import fs = require('fs');
@@ -171,7 +172,7 @@ export class SearchStack extends Stack {
      * for the custom resource.
      */
     const esRequestsFn = new lambda.Function(this, 'esRequestsFn', {
-      runtime: lambda.Runtime.NODEJS_14_X,
+      runtime: new lambda.Runtime('nodejs24.x'),
       handler: 'es-requests.handler',
       code: lambda.Code.fromAsset(path.join(__dirname, '..', 'functions/es-requests')),
       timeout: Duration.seconds(30),
